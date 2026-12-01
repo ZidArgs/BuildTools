@@ -3,7 +3,7 @@
   "version": "1.2.1",
   "description": "Build tools for JS projects",
   "author": "Denis Weiß (ZidArgs)",
-  "license": "MIT",
+  "license": "LGPL-3.0",
   "homepage": "https://github.com/ZidArgs/BuildTools",
   "repository": {
     "type": "git",
