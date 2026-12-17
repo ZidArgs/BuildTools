@@ -1,8 +1,9 @@
 import fs from "fs";
 import path from "path";
 import {Transform} from "stream";
-import {resolvePackageName} from "./util/ResolvePackage.js";
+
 import jsonParse from "./util/JSONParser.js";
+import {resolvePackageName} from "./util/ResolvePackage.js";
 
 export const PACKAGE_NAME = resolvePackageName(import.meta.dirname);
 
@@ -131,7 +132,7 @@ if (!global.SourceImport) {
             const fileContent = fs.readFileSync(resolvedPath).toString();
             return `const ${name} = \`${fileContent.replace(/\\/g, "\\\\")}\`;\n`;
         }
-        return `throw new Error("the imported file ${resolvedPath} does not exist");\n`;
+        return `throw new Error("the imported file ${resolvedPath.replace(/\\/, "/")} does not exist");\n`;
     });
 
     global.SourceImport.registerImportHandler("json", (sourceDir, name, contentPath) => {
@@ -143,10 +144,10 @@ if (!global.SourceImport) {
                 jsonParse(fileContent);
                 return `const ${name} = ${fileContent.replace(/\\/g, "\\\\")};\n`;
             } catch {
-                return `throw new Error("the imported file ${resolvedPath} is not in JSON format");\n`;
+                return `throw new Error("the imported file ${resolvedPath.replace(/\\/, "/")} is not in JSON format");\n`;
             }
         }
-        return `throw new Error("the imported file ${resolvedPath} does not exist");\n`;
+        return `throw new Error("the imported file ${resolvedPath.replace(/\\/, "/")} does not exist");\n`;
     });
 
     global.SourceImport.registerImportHandler("json-folder", (sourceDir, name, contentPath) => {
@@ -172,7 +173,7 @@ if (!global.SourceImport) {
             }
             return `const ${name} = {\n${typeDefs.join(",\n")}\n};\n`;
         }
-        return `throw new Error("the imported folder ${resolvedFolderPath} does not exist");\n`;
+        return `throw new Error("the imported folder ${resolvedFolderPath.replace(/\\/, "/")} does not exist");\n`;
     });
 }
 

@@ -1,8 +1,8 @@
-import path from "path";
 import gulp from "gulp";
-import webpackStream from "webpack-stream";
-import through from "through";
+import path from "path";
 import {Transform} from "stream";
+import through from "through";
+import webpackStream from "webpack-stream";
 
 export function packScript() {
     const transformStream = new Transform({objectMode: true});

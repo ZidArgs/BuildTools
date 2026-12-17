@@ -1,8 +1,8 @@
 import fs from "fs";
 import path from "path";
 import through from "through";
-// import del from "del";
 
+// import del from "del";
 const LNBR_SEQ = /(?:\r\n|\n|\r)/g;
 const EXTRACTORS = [
     {

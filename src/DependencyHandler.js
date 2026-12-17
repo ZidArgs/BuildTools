@@ -1,5 +1,6 @@
-import path from "path";
 import gulp from "gulp";
+import path from "path";
+
 import {mergeStream} from "./util/MergeStream.js";
 
 const GLOB_REGEXP = /^(!?)\/?(.*)$/;

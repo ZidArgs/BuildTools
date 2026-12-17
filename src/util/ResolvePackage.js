@@ -1,8 +1,9 @@
 import fs from "fs";
 import path from "path";
+
+import ExportsResolver from "./ExportsResolver.js";
 import {normalizePath} from "./NormalizePath.js";
 import {readJSONFile} from "./ReadJSONFile.js";
-import ExportsResolver from "./ExportsResolver.js";
 
 export function readPackageConfig(importPath) {
     const parts = normalizePath(importPath).split("/");

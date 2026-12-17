@@ -1,4 +1,5 @@
 import path from "path";
+
 import {normalizePath} from "./NormalizePath.js";
 
 export default class ExportsResolver {

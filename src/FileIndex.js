@@ -1,8 +1,8 @@
-import fs from "fs";
-import path from "path";
-import glob from "glob-all";
-import through from "through";
 import del from "del";
+import fs from "fs";
+import glob from "glob-all";
+import path from "path";
+import through from "through";
 
 const FILES = new Set();
 const IGNORE_UNUSED = new Set();
